@@ -3,7 +3,8 @@ import time
 
 cards=[11,2,3,4,5,6,7,8,9,10,10,10,10]
 
-def initializing(player,computer):
+# Starting the game by dealing 2 cards to the player and 1 card to the computer
+def initialize_game(player,computer):
     player.append(random.choice(cards))
     player.append(random.choice(cards))
     computer.append(random.choice(cards))
@@ -11,7 +12,7 @@ def initializing(player,computer):
     print(f"Computers cards are :{computer} total {sum(computer)}")
 
 
-
+# Main game logic for hitting and standing
 def game(player,computer):
     decision=input(f"Do you want to hit or stand on {sum(player)}? ").lower()
     while sum(player)<21 and decision=="hit":
@@ -44,7 +45,7 @@ def game(player,computer):
         print(f"Computer cards are :{computer} total {sum(computer)} and computer is standing.")
 
 
-    # win condition
+# Determine the winner
     time.sleep(1)
     if sum(player) > 21 and sum(computer) > 21:
         print(f"Your cards are {player} total {sum(player)} and computer cards are {computer} total {sum(computer)}. Both got burnt! Draw")
@@ -60,12 +61,13 @@ def game(player,computer):
         print(f"Your cards are {player} total {sum(player)} and computer cards are {computer} total {sum(computer)}. You Lose!")
 
 
+# Replay loop   
 def blackjack():
     addiction=True
     while addiction:
         player=[]
         computer=[]
-        initializing(player,computer)
+        initialize_game(player,computer)
         game(player,computer)
         
         choice=input("Thank you for the game. Do you want to play again? Type 'yes' or 'no': ")
